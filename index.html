@@ -322,6 +322,10 @@
       font-size: clamp(1.3rem, 2.2vw, 1.75rem);
     }
 
+    .result-card h2.success-title {
+      color: #15803d;
+    }
+
     .result-card p {
       margin: 0 0 16px;
       color: var(--text-muted);
@@ -549,7 +553,7 @@
     <section id="resultScreen" class="screen">
       <div class="result-card">
         <div>
-          <h2 id="resultTitle">أحسنت! انتقل الآن للتسجيل</h2>
+          <h2 id="resultTitle">مبروك، الجواب صحيح! انتقل الآن للتسجيل</h2>
           <p>
             التدريب في <strong>مدينة عبري الصناعية (مدائن)</strong> يتم في بيئة مكتبية وإدارية وفنية داخل المدينة. امسح رمز QR لتعبئة بياناتك وإرفاق السيرة الذاتية.
           </p>
@@ -848,16 +852,20 @@
     function selectAnswer(btn, isCorrect, majorName) {
       document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
       const feedback = document.getElementById('feedbackMsg');
+      const titleEl = document.getElementById('resultTitle');
 
       if (isCorrect) {
         btn.classList.add('correct');
-        feedback.textContent = 'إجابة ممتازة! جاري الانتقال لصفحة التسجيل...';
+        feedback.textContent = 'مبروك، الجواب صحيح! جاري الانتقال للتسجيل...';
+        titleEl.textContent = `مبروك، الجواب صحيح! (${majorName})`;
+        titleEl.classList.add('success-title');
       } else {
         btn.classList.add('wrong');
-        feedback.textContent = 'محاولة طيبة! ستتعلم الكثير خلال التدريب — جاري الانتقال للتسجيل...';
+        feedback.textContent = 'حظاً أوفر! الفرصة بانتظارك للتعلم والتدريب...';
+        titleEl.textContent = `حظاً أوفر! انتقل للتسجيل في ${majorName}`;
+        titleEl.classList.remove('success-title');
       }
 
-      document.getElementById('resultTitle').textContent = `تحدي ${majorName} — انتقل للتسجيل`;
       setTimeout(() => showScreen('resultScreen'), 1000);
     }
   </script>
