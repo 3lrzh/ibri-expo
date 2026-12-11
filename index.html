@@ -2,856 +2,711 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>تحدي الفرص التدريبية | مدينة عبري الصناعية - مدائن</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>تحدي التخصصات | مدينة عبري الصناعية - مدائن</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Official Madayn Brand Colors */
       --madayn-purple: #2E1A47;
-      --madayn-purple-dark: #211234;
+      --madayn-purple-dark: #1E1030;
       --madayn-red: #B04A5A;
-      --madayn-yellow: #E59E6D;
-      --madayn-bg: #F7F5F8;
-      --madayn-white: #FFFFFF;
-      --text-dark: #2E1A47;
-      --text-muted: #6E5D7A;
-      --success: #15803D;
-      --error: #B04A5A;
+      --madayn-gold: #E59E6D;
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(229, 158, 109, 0.28);
+      --text-light: #FFFFFF;
+      --text-muted: rgba(255, 255, 255, 0.82);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      background-color: var(--madayn-bg);
-      background-image:
-        radial-gradient(circle at 8% 88%, rgba(46, 26, 71, 0.08) 0%, rgba(46, 26, 71, 0.08) 22%, transparent 22.3%),
-        radial-gradient(circle at 8% 88%, transparent 26%, rgba(229, 158, 109, 0.14) 26.2%, rgba(229, 158, 109, 0.14) 36%, transparent 36.3%),
-        radial-gradient(circle at 92% 24%, rgba(176, 74, 90, 0.07) 0%, rgba(176, 74, 90, 0.07) 18%, transparent 18.3%),
-        radial-gradient(circle at 92% 24%, transparent 22%, rgba(46, 26, 71, 0.05) 22.2%, rgba(46, 26, 71, 0.05) 30%, transparent 30.3%);
-      color: var(--text-dark);
-      min-height: 100vh;
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: 'Tajawal', sans-serif;
+      color: var(--text-light);
+      background: radial-gradient(circle at top right, #3E2360 0%, var(--madayn-purple) 50%, var(--madayn-purple-dark) 100%);
       display: flex;
       flex-direction: column;
-      overflow-x: hidden;
     }
 
-    /* Top Madayn Tri-Color Accent Bar */
-    .madayn-top-bar {
-      height: 6px;
-      width: 100%;
-      background: linear-gradient(90deg, var(--madayn-purple) 0%, var(--madayn-red) 55%, var(--madayn-yellow) 100%);
-    }
-
-    /* Header */
+    /* الهيدر */
     header {
-      background: linear-gradient(95deg, var(--madayn-purple) 0%, #3E245E 100%);
-      color: var(--madayn-white);
-      padding: 16px 32px;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: clamp(14px, 2.2vh, 22px) clamp(16px, 3vw, 28px) 8px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      border-bottom: 4px solid var(--madayn-yellow);
-      box-shadow: 0 6px 20px rgba(46, 26, 71, 0.16);
+      justify-content: space-between;
+      gap: 14px;
     }
 
-    .brand-group {
+    .brand-logos {
       display: flex;
       align-items: center;
       gap: 14px;
     }
 
-    .brand-logo-img {
-      height: 44px;
+    .brand-logos img {
+      height: clamp(38px, 5.5vh, 52px);
       width: auto;
       object-fit: contain;
     }
 
-    .brand-mark {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(229, 158, 109, 0.35);
-      padding: 8px 12px;
-      border-radius: 12px;
-    }
-
-    .brand-mark span {
-      display: inline-block;
-      width: 9px;
-      height: 22px;
-      border-radius: 4px;
-    }
-
-    .brand-mark .m-purple { background: #7C52A5; }
-    .brand-mark .m-red { background: var(--madayn-red); }
-    .brand-mark .m-yellow { background: var(--madayn-yellow); }
-
-    .brand-title h1 {
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--madayn-white);
-    }
-
-    .brand-title p {
-      font-size: 0.9rem;
-      color: var(--madayn-yellow);
-      font-weight: 700;
-    }
-
-    .expo-badge {
-      background: rgba(176, 74, 90, 0.28);
-      border: 1px solid var(--madayn-yellow);
-      color: var(--madayn-white);
-      padding: 7px 18px;
-      border-radius: 50px;
-      font-size: 0.88rem;
+    .header-badge {
+      background: linear-gradient(135deg, rgba(176, 74, 90, 0.35), rgba(229, 158, 109, 0.25));
+      border: 1px solid var(--card-border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: clamp(0.85rem, 1.4vw, 1rem);
+      color: var(--madayn-gold);
       font-weight: 700;
       white-space: nowrap;
     }
 
-    /* Main Container */
+    /* الحاوية الرئيسية */
     main {
       flex: 1;
-      max-width: 1120px;
       width: 100%;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 24px 24px 18px;
+      padding: clamp(10px, 2vh, 20px) clamp(16px, 3vw, 28px);
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
 
-    .screen { display: none; animation: fadeIn 0.3s ease; }
-    .screen.active { display: block; }
+    .screen {
+      display: none;
+      width: 100%;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(14px, 2.2vh, 22px);
+    }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Home Screen */
-    .intro-box { text-align: center; margin-bottom: 24px; }
-    .intro-box h2 {
-      font-size: 1.8rem;
-      color: var(--madayn-purple);
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-    .intro-box p { font-size: 1.05rem; color: var(--text-muted); }
-
-    .majors-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .major-card {
-      background: rgba(255, 255, 255, 0.96);
-      border: 2px solid #EFEAEE;
-      border-top: 5px solid var(--madayn-red);
-      border-radius: 18px;
-      padding: 22px 18px;
+    /* العناوين الرئيسية */
+    .hero-box {
       text-align: center;
-      cursor: pointer;
-      transition: all 0.22s ease;
-      box-shadow: 0 8px 22px rgba(46, 26, 71, 0.06);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .major-card:nth-child(odd) {
-      border-top-color: var(--madayn-purple);
-    }
-
-    .major-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--madayn-yellow);
-      box-shadow: 0 14px 28px rgba(46, 26, 71, 0.14);
-    }
-
-    .major-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, rgba(46, 26, 71, 0.08), rgba(176, 74, 90, 0.14));
-      color: var(--madayn-purple);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.45rem;
-      font-weight: 800;
-    }
-
-    .major-card h3 { font-size: 1.2rem; color: var(--madayn-purple); font-weight: 700; }
-    .major-card span { font-size: 0.9rem; color: var(--madayn-red); font-weight: 700; }
-
-    /* Quiz & Success Cards */
-    .quiz-card, .success-card {
-      background: rgba(255, 255, 255, 0.97);
-      border-radius: 22px;
-      padding: 32px;
-      box-shadow: 0 12px 32px rgba(46, 26, 71, 0.1);
-      border-top: 6px solid var(--madayn-red);
-      max-width: 840px;
+      max-width: 780px;
       margin: 0 auto;
     }
 
-    .success-card {
-      max-width: 760px;
+    .hero-box h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.45rem, 2.8vw, 2.15rem);
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .hero-box h1 span {
+      color: var(--madayn-gold);
+    }
+
+    .hero-box p {
+      margin: 0;
+      font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* شبكة التخصصات الستة: 3 أفقياً و2 عمودياً */
+    .majors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(12px, 2vw, 18px);
+      width: 100%;
+      background: rgba(30, 16, 48, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: clamp(12px, 2vw, 20px);
+      border-radius: 22px;
+    }
+
+    .major-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04));
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: clamp(16px, 2.4vh, 24px) 16px;
       text-align: center;
-      border-top-color: var(--madayn-yellow);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: clamp(118px, 17vh, 155px);
+      color: #fff;
+      font-family: inherit;
     }
 
-    .quiz-header {
+    .major-card:hover, .major-card:active {
+      transform: translateY(-3px);
+      border-color: var(--madayn-gold);
+      background: linear-gradient(145deg, rgba(176, 74, 90, 0.35), rgba(229, 158, 109, 0.18));
+    }
+
+    .major-icon {
+      font-size: clamp(1.8rem, 3vw, 2.3rem);
+      line-height: 1;
+    }
+
+    .major-title {
+      font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .major-role {
+      font-size: clamp(0.82rem, 1.3vw, 0.95rem);
+      color: var(--madayn-gold);
+      margin: 0;
+    }
+
+    /* شاشة السؤال */
+    .quiz-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: clamp(18px, 3vh, 30px);
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
       display: flex;
+      flex-direction: column;
+      gap: clamp(14px, 2.2vh, 20px);
+    }
+
+    .quiz-top {
+      display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 2px solid #F5F1F4;
-    }
-
-    .quiz-badges {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 12px;
     }
 
     .quiz-tag {
-      background: rgba(46, 26, 71, 0.09);
-      color: var(--madayn-purple);
-      padding: 6px 16px;
-      border-radius: 50px;
-      font-weight: 800;
-      font-size: 0.95rem;
-    }
-
-    .q-counter {
-      background: rgba(229, 158, 109, 0.25);
-      color: var(--madayn-purple);
+      background: var(--madayn-red);
+      color: #fff;
       padding: 6px 14px;
-      border-radius: 50px;
+      border-radius: 999px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: clamp(0.9rem, 1.5vw, 1.05rem);
     }
 
-    .btn-back {
-      background: #F7F4F6;
-      border: 1px solid #DFD6DD;
+    .back-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
       padding: 8px 16px;
-      border-radius: 10px;
-      color: var(--madayn-purple);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
     }
 
     .question-text {
-      font-size: 1.35rem;
+      font-size: clamp(1.15rem, 2.1vw, 1.55rem);
       font-weight: 700;
-      color: var(--madayn-purple);
-      line-height: 1.65;
-      margin-bottom: 22px;
+      line-height: 1.55;
+      margin: 0;
+      color: #fff;
     }
 
-    .options-list { display: flex; flex-direction: column; gap: 12px; }
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
 
     .option-btn {
-      background: #FAF8F9;
-      border: 2px solid #EAE2E8;
-      border-radius: 14px;
-      padding: 15px 20px;
+      width: 100%;
+      min-height: 54px;
       text-align: right;
-      font-size: 1.06rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 13px 18px;
+      color: #fff;
+      font-family: inherit;
+      font-size: clamp(1rem, 1.7vw, 1.2rem);
       font-weight: 600;
-      color: var(--text-dark);
       cursor: pointer;
       transition: all 0.18s ease;
+      word-wrap: break-word;
     }
 
     .option-btn:hover {
-      border-color: var(--madayn-red);
-      background: rgba(229, 158, 109, 0.12);
+      border-color: var(--madayn-gold);
+      background: rgba(229, 158, 109, 0.16);
     }
 
     .option-btn.correct {
-      background: #ECFDF5;
-      border-color: var(--success);
-      color: #065F46;
+      background: rgba(34, 197, 94, 0.28);
+      border-color: #22c55e;
     }
 
     .option-btn.wrong {
-      background: rgba(176, 74, 90, 0.12);
-      border-color: var(--madayn-red);
-      color: #882938;
+      background: rgba(239, 68, 68, 0.28);
+      border-color: #ef4444;
     }
 
     .feedback-msg {
-      margin-top: 16px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-weight: 700;
-      display: none;
-    }
-
-    .feedback-msg.error {
-      display: block;
-      background: rgba(176, 74, 90, 0.12);
-      color: #882938;
-      border: 1px solid rgba(176, 74, 90, 0.3);
-    }
-
-    .success-badge {
-      width: 66px;
-      height: 66px;
-      background: linear-gradient(135deg, var(--madayn-purple), var(--madayn-red));
-      color: var(--madayn-yellow);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      font-weight: 800;
-      margin: 0 auto 12px;
-    }
-
-    .success-card h2 {
-      font-size: 1.7rem;
-      color: var(--madayn-purple);
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .success-card p {
+      min-height: 26px;
       font-size: 1.05rem;
-      color: var(--text-muted);
-      margin-bottom: 18px;
+      font-weight: 700;
+      color: var(--madayn-gold);
+      text-align: center;
     }
 
-    .qr-box {
-      background: #FAF8F9;
-      border: 2px dashed var(--madayn-red);
-      border-radius: 18px;
-      padding: 18px 24px;
-      display: inline-flex;
-      flex-direction: column;
+    /* شاشة النتيجة والـ QR */
+    .result-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: clamp(18px, 3vh, 28px);
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
       align-items: center;
+      gap: 22px;
+    }
+
+    .result-info h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      color: var(--madayn-gold);
+    }
+
+    .result-info p {
+      margin: 0 0 14px;
+      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 18px;
     }
 
-    .qr-box img {
-      width: 170px;
-      height: 170px;
-      object-fit: contain;
-      border-radius: 8px;
-    }
-
-    .qr-box span {
-      font-weight: 700;
-      color: var(--madayn-purple);
-    }
-
-    .form-direct-link {
-      font-size: 0.88rem;
-      color: var(--madayn-red);
-      text-decoration: underline;
-      font-weight: 700;
-    }
-
-    .btn-primary {
-      background: linear-gradient(90deg, var(--madayn-purple) 0%, var(--madayn-red) 100%);
-      color: #FFFFFF;
+    .primary-btn {
+      background: linear-gradient(135deg, var(--madayn-red), #943847);
       border: none;
-      padding: 12px 32px;
-      border-radius: 12px;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-family: inherit;
       font-size: 1.05rem;
       font-weight: 700;
       cursor: pointer;
-      display: block;
-      margin: 0 auto;
-      box-shadow: 0 6px 16px rgba(46, 26, 71, 0.22);
     }
 
-    /* Compact Footer Contact Bar */
+    .qr-box {
+      background: #fff;
+      padding: 14px;
+      border-radius: 18px;
+      text-align: center;
+      color: var(--madayn-purple);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qr-box img {
+      width: clamp(145px, 20vw, 195px);
+      height: clamp(145px, 20vw, 195px);
+      object-fit: contain;
+      display: block;
+    }
+
+    .qr-box span {
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    /* الفوتر */
     footer {
-      background: var(--madayn-purple-dark);
-      color: #F8F5FA;
-      padding: 10px 32px;
-      border-top: 2px solid var(--madayn-red);
-      font-size: 0.86rem;
+      width: 100%;
+      background: rgba(18, 9, 30, 0.72);
+      border-top: 1px solid rgba(229, 158, 109, 0.22);
+      padding: 10px clamp(16px, 3vw, 28px) calc(10px + env(safe-area-inset-bottom, 6px));
+      margin-top: auto;
     }
 
     .footer-inner {
       max-width: 1120px;
       margin: 0 auto;
       display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
+      font-size: clamp(0.82rem, 1.3vw, 0.95rem);
+      color: var(--text-muted);
     }
 
-    .footer-info {
+    .footer-contacts {
       display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .footer-brand {
-      color: var(--madayn-yellow);
-      font-weight: 700;
-    }
-
-    .footer-contact {
-      display: flex;
-      align-items: center;
-      gap: 14px;
       flex-wrap: wrap;
-    }
-
-    .footer-contact a {
-      color: #FFFFFF;
-      text-decoration: none;
-      font-weight: 600;
+      align-items: center;
+      gap: 16px;
       direction: ltr;
     }
 
-    .footer-contact a:hover {
-      color: var(--madayn-yellow);
+    .footer-contacts span {
+      color: var(--madayn-gold);
+      font-weight: 700;
     }
 
-    .footer-expo-box {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      background: #FFFFFF;
-      padding: 5px 12px;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-    }
-
-    .footer-expo-box img {
-      height: 34px;
-      width: auto;
-      max-width: 150px;
-      object-fit: contain;
-    }
-
-    @media (max-width: 820px) {
-      .majors-grid { grid-template-columns: repeat(2, 1fr); }
-      header { padding: 14px 20px; flex-direction: column; text-align: center; }
-      footer { padding: 10px 20px; }
-      .footer-inner { justify-content: center; text-align: center; }
-      .footer-contact { justify-content: center; }
+    /* استجابة الآيباد في الوضع العمودي */
+    @media (max-width: 900px) and (orientation: portrait) {
+      .majors-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .result-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .result-actions {
+        justify-content: center;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="madayn-top-bar"></div>
 
   <header>
-    <div class="brand-group">
-      <img src="whitelogo-madayn.png" alt="شعار مدائن" class="brand-logo-img" onerror="this.style.display='none'; document.getElementById('fallback-mark').style.display='flex';" />
-      <div id="fallback-mark" class="brand-mark" style="display:none;" aria-hidden="true">
-        <span class="m-purple"></span>
-        <span class="m-red"></span>
-        <span class="m-yellow"></span>
-      </div>
-      <div class="brand-title">
-        <h1>مدينة عبري الصناعية — مدائن</h1>
-        <p>معرض الفرص التدريبية • جامعة التقنية والعلوم التطبيقية بعبري</p>
-      </div>
+    <div class="brand-logos">
+      <img src="whitelogo-madayn.png" alt="شعار مدائن - مدينة عبري الصناعية">
     </div>
-
-    <div class="expo-badge">التدريب الإداري والفني</div>
+    <div class="header-badge">معرض الفرص التدريبية • جامعة التقنية والعلوم التطبيقية بعبري</div>
   </header>
 
   <main>
-    <section id="home-screen" class="screen active">
-      <div class="intro-box">
-        <h2>اختر تخصصك وابدأ التحدي السريع</h2>
-        <p>تحديات متغيرة من واقع العمل في مكاتب مدينة عبري الصناعية — أجب وانتقل للتسجيل</p>
+    <!-- الشاشة 1: اختيار التخصص -->
+    <section id="homeScreen" class="screen active">
+      <div class="hero-box">
+        <h1>اكتشف فرصتك التدريبية في <span>مدينة عبري الصناعية</span></h1>
+        <p>اختر تخصصك، أجب عن سؤال سريع من بيئة العمل الإدارية والفنية في المدينة، وامسح الكود للتقديم مباشرة</p>
       </div>
 
       <div class="majors-grid">
-        <div class="major-card" onclick="startQuiz('finance')">
-          <div class="major-icon">٪</div>
-          <h3>المالية والمحاسبة</h3>
-          <span>ابدأ التحدي ←</span>
-        </div>
-        <div class="major-card" onclick="startQuiz('hr')">
-          <div class="major-icon">HR</div>
-          <h3>الموارد البشرية</h3>
-          <span>ابدأ التحدي ←</span>
-        </div>
-        <div class="major-card" onclick="startQuiz('business')">
+        <button class="major-card" onclick="startQuiz('finance')">
+          <div class="major-icon">📊</div>
+          <h2 class="major-title">المالية والمحاسبة</h2>
+          <p class="major-role">تدريب مكتبي • كاتب حسابات</p>
+        </button>
+
+        <button class="major-card" onclick="startQuiz('hr')">
+          <div class="major-icon">👥</div>
+          <h2 class="major-title">الموارد البشرية</h2>
+          <p class="major-role">تدريب إداري • شؤون الموظفين</p>
+        </button>
+
+        <button class="major-card" onclick="startQuiz('business')">
           <div class="major-icon">💼</div>
-          <h3>إدارة الأعمال</h3>
-          <span>ابدأ التحدي ←</span>
-        </div>
-        <div class="major-card" onclick="startQuiz('marketing')">
-          <div class="major-icon">📢</div>
-          <h3>التسويق</h3>
-          <span>ابدأ التحدي ←</span>
-        </div>
-        <div class="major-card" onclick="startQuiz('arch')">
-          <div class="major-icon">📐</div>
-          <h3>الهندسة المعمارية</h3>
-          <span>ابدأ التحدي ←</span>
-        </div>
-        <div class="major-card" onclick="startQuiz('it')">
+          <h2 class="major-title">إدارة الأعمال</h2>
+          <p class="major-role">خدمات المستثمرين والعمليات</p>
+        </button>
+
+        <button class="major-card" onclick="startQuiz('marketing')">
+          <div class="major-icon">📣</div>
+          <h2 class="major-title">التسويق</h2>
+          <p class="major-role">الترويج وجذب الاستثمارات</p>
+        </button>
+
+        <button class="major-card" onclick="startQuiz('architecture')">
+          <div class="major-icon">🏛️</div>
+          <h2 class="major-title">الهندسة المعمارية</h2>
+          <p class="major-role">التخطيط العمراني والمرافق</p>
+        </button>
+
+        <button class="major-card" onclick="startQuiz('it')">
           <div class="major-icon">💻</div>
-          <h3>تقنية المعلومات</h3>
-          <span>ابدأ التحدي ←</span>
-        </div>
+          <h2 class="major-title">تقنية المعلومات</h2>
+          <p class="major-role">الأنظمة الرقمية والدعم الفني</p>
+        </button>
       </div>
     </section>
 
-    <section id="quiz-screen" class="screen">
+    <!-- الشاشة 2: السؤال التفاعلي -->
+    <section id="quizScreen" class="screen">
       <div class="quiz-card">
-        <div class="quiz-header">
-          <div class="quiz-badges">
-            <span class="quiz-tag" id="quiz-major-title">التخصص</span>
-            <span class="q-counter" id="quiz-question-label">سؤال متغير</span>
-          </div>
-          <button class="btn-back" onclick="goHome()">تغيير التخصص ✕</button>
+        <div class="quiz-top">
+          <span id="quizMajorTag" class="quiz-tag">التخصص</span>
+          <button class="back-btn" onclick="goHome()">تغيير التخصص ↩</button>
         </div>
-        <div class="question-text" id="quiz-question"></div>
-        <div class="options-list" id="quiz-options"></div>
-        <div class="feedback-msg" id="feedback-msg"></div>
+
+        <h2 id="questionText" class="question-text">السؤال هنا</h2>
+
+        <div id="optionsContainer" class="options-list"></div>
+
+        <div id="feedbackMsg" class="feedback-msg"></div>
       </div>
     </section>
 
-    <section id="success-screen" class="screen">
-      <div class="success-card">
-        <div class="success-badge">✓</div>
-        <h2>إجابة موفقة! مكانك ينتظرك في فريقنا</h2>
-        <p id="success-note"></p>
-        <div class="qr-box">
-          <img
-            src="qr.png"
-            alt="رمز التسجيل"
-            onerror="this.onerror=null; this.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent('https://docs.google.com/forms/d/e/1FAIpQLSfAHXuUeLHcznNXYIXQUR7trdxKtw-gasHXHopJ44GjxlYXpA/viewform?usp=publish-editor');"
-          />
-          <span>امسح الرمز بهاتفك وارفع سيرتك الذاتية الآن</span>
-          <a
-            class="form-direct-link"
-            href="https://docs.google.com/forms/d/e/1FAIpQLSfAHXuUeLHcznNXYIXQUR7trdxKtw-gasHXHopJ44GjxlYXpA/viewform?usp=publish-editor"
-            target="_blank"
-            rel="noopener"
-          >
-            أو اضغط هنا لفتح استمارة التسجيل مباشرة ↗
-          </a>
+    <!-- الشاشة 3: التقديم عبر QR -->
+    <section id="resultScreen" class="screen">
+      <div class="result-card">
+        <div class="result-info">
+          <h2 id="resultHeadline">أحسنت! خطوتك القادمة تبدأ هنا</h2>
+          <p id="resultDesc">
+            التدريب في <strong>مدينة عبري الصناعية (مدائن)</strong> يتم داخل مكاتب إدارة المدينة في بيئة عمل احترافية لتطوير مهاراتك العملية. امسح رمز QR بكاميرا هاتفك لتعبئة استمارة التقديم وإرفاق سيرتك الذاتية.
+          </p>
+          <div class="result-actions">
+            <button class="primary-btn" onclick="goHome()">العودة للشاشة الرئيسية</button>
+          </div>
         </div>
-        <button class="btn-primary" onclick="goHome()">العودة للشاشة الرئيسية</button>
+
+        <div class="qr-box">
+          <img src="qr.png" alt="رمز QR للتقديم على التدريب">
+          <span>امسح الكود للتقديم الآن</span>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="footer-inner">
-      <div class="footer-info">
-        <div class="footer-brand">للتواصل والاستفسار عن التدريب — مدينة عبري الصناعية</div>
-        <div class="footer-contact">
-          <span>هاتف: <a href="tel:+96825788944">+968 25788944</a></span>
-          <span>|</span>
-          <span>البريد: <a href="mailto:Ali.Almamari@madayn.om">Ali.Almamari@madayn.om</a></span>
-        </div>
-      </div>
-
-      <!-- يظهر تلقائياً بمجرد رفع شعار المعرض باسم expo-logo.png في نفس المستودع -->
-      <div class="footer-expo-box" id="expo-logo-wrapper">
-        <img
-          src="expo-logo.png"
-          alt="شعار معرض الفرص التدريبية"
-          onload="document.getElementById('expo-logo-wrapper').style.display='flex';"
-          onerror="document.getElementById('expo-logo-wrapper').style.display='none';"
-        />
+      <div>المؤسسة العامة للمناطق الصناعية (مدائن) — مدينة عبري الصناعية</div>
+      <div class="footer-contacts">
+        <span>+968 25788944</span>
+        <span>Ali.Almamari@madayn.om</span>
       </div>
     </div>
   </footer>
 
   <script>
-    const quizData = {
+    const questionBank = {
       finance: {
-        title: "المالية والمحاسبة",
+        name: "المالية والمحاسبة",
         questions: [
           {
-            label: "تحدي 1 • الحوافز الإيجارية",
-            question: "مستثمر وقّع عقد إيجار أرض صناعية بقيمة 10,000 ريال عماني سنوياً، وحصل على حافز مدائن (تخفيض 50% لمدة 5 سنوات)، كم سيدفع في السنة الأولى؟",
+            q: "عند مطابقة الفواتير الصادرة للمستثمرين مع كشف الحساب البنكي الشهري، ما الهدف الأساسي من هذه العملية؟",
             options: [
-              { text: "5,000 ريال عماني", correct: true },
-              { text: "10,000 ريال عماني", correct: false },
-              { text: "2,500 ريال عماني", correct: false }
+              "التأكد من دقة القيود المحاسبية واكتشاف أي فروقات مالية",
+              "تغيير أسعار إيجار الأراضي الصناعية تلقائياً",
+              "إلغاء عقود الصيانة الدورية للمباني"
             ],
-            note: "صحيح! تقدم مدائن حوافز استثمارية تشمل تخفيض 50% على القيمة الإيجارية لأول 5 سنوات لدعم المستثمرين."
+            answer: 0
           },
           {
-            label: "تحدي 2 • المتابعة المالية",
-            question: "ما الهدف الأساسي من متابعة الفواتير والرسوم والدفعات الدورية في مكتب إدارة المدينة الصناعية؟",
+            q: "أي مستند يُستخدم لتوثيق استلام مبلغ مالي رسمي وإثباته في السجلات المحاسبية؟",
             options: [
-              { text: "ضمان دقة السجلات المالية وانتظام التحصيل والتخطيط المالي", correct: true },
-              { text: "تأجيل مراجعة المستحقات حتى نهاية المشروع", correct: false },
-              { text: "فصل الحسابات عن بيانات العقود تماماً", correct: false }
+              "سند قبض مالي معتمد",
+              "نموذج طلب إجازة سنوية",
+              "مخطط توزيع القطع الصناعية"
             ],
-            note: "ممتاز! الانضباط المالي ودقة المتابعة يدعمان استدامة الخدمات والتشغيل في المدينة."
+            answer: 0
           },
           {
-            label: "تحدي 3 • قراءة التكاليف",
-            question: "عند مقارنة تكلفة تشغيل مشروع صناعي خلال فترة الحوافز، ما الذي يهم المستثمر والمحلل المالي أكثر؟",
+            q: "في مهام كاتب الحسابات، ماذا تعني الذمم المدينة (Accounts Receivable)؟",
             options: [
-              { text: "الوضوح الكامل للرسوم والالتزامات المالية منذ البداية", correct: true },
-              { text: "تجاهل المصاريف التشغيلية المتكررة", correct: false },
-              { text: "الاعتماد على التقديرات العشوائية فقط", correct: false }
+              "المبالغ المستحقة للمدينة الصناعية لدى العملاء والمستثمرين",
+              "رواتب الموظفين الإداريين للشهر القادم",
+              "قيمة الأجهزة المكتبية المستهلكة"
             ],
-            note: "إجابة رائعة! الشفافية في توضيح التكاليف والحوافز تساعد المستثمر على اتخاذ قرار واضح."
+            answer: 0
           }
         ]
       },
       hr: {
-        title: "الموارد البشرية",
+        name: "الموارد البشرية",
         questions: [
           {
-            label: "تحدي 1 • اليوم الأول",
-            question: "عند انضمام متدرب أو موظف جديد إلى مكاتب مدينة عبري الصناعية، ما الخطوة الأهم في يومه الأول لضمان سرعة اندماجه؟",
+            q: "ما الخطوة الأولى الأهم عند استقبال متدرب أو موظف جديد في بيئة العمل المكتبية؟",
             options: [
-              { text: "تعريفه بالفريق والأقسام وشرح آلية العمل وتسليمه صلاحياته", correct: true },
-              { text: "تكليفه بمهام معقدة فوراً دون تعريفه بالفريق", correct: false },
-              { text: "الانتظار أسبوعاً كاملاً قبل منحه أي مهام", correct: false }
+              "تهيئته وتعريفه بسياسات العمل والأقسام والمهام المطلوبة",
+              "تكليفه بمهام خارج تخصصه بدون توجيه",
+              "تأجيل تسليمه خطة التدريب لنهاية الشهر"
             ],
-            note: "ممتاز! التهيئة السليمة تصنع بيئة عمل منتجة ومتعاونة من اليوم الأول."
+            answer: 0
           },
           {
-            label: "تحدي 2 • تنظيم المهام",
-            question: "كيف تساعد الموارد البشرية في رفع إنتاجية المتدربين خلال فترة التدريب العملي؟",
+            q: "ما الغرض الرئيسي من تقييم الأداء الدوري للموظفين والمتدربين؟",
             options: [
-              { text: "ربط مهامهم بتخصصاتهم وتقديم متابعة وتوجيه مستمر", correct: true },
-              { text: "تركهم دون خطة أو متابعة طوال فترة التدريب", correct: false },
-              { text: "حصرهم في مهام غير مرتبطة بتخصصهم نهائياً", correct: false }
+              "تحديد نقاط القوة ومجالات التطوير المهني المستمر",
+              "تقليص ساعات العمل الرسمية",
+              "إلغاء البرامج التدريبية الداخلية"
             ],
-            note: "بالضبط! المهام المرتبطة بالتخصص مع التوجيه الواضح تحوّل التدريب إلى خبرة حقيقية."
+            answer: 0
           },
           {
-            label: "تحدي 3 • بيئة العمل",
-            question: "ما السلوك المهني الأكثر أهمية داخل بيئة العمل الإدارية في المدينة الصناعية؟",
+            q: "أي من التالي يُعد من أساسيات الحفاظ على سرية بيانات الموارد البشرية؟",
             options: [
-              { text: "الالتزام بالحضور والسرية المهنية والتواصل الفعال مع الفريق", correct: true },
-              { text: "تأخير البلاغات والاعتماد على التخمين", correct: false },
-              { text: "تجنب التنسيق مع الأقسام الأخرى", correct: false }
+              "حفظ ملفات الموظفين وتقييماتهم بصلاحيات وصول محددة",
+              "مشاركة السير الذاتية في مجموعات عامة",
+              "ترك العقود الوظيفية على المكاتب المفتوحة"
             ],
-            note: "أحسنت! الالتزام والعمل الجماعي أساس النجاح في أي مؤسسة."
+            answer: 0
           }
         ]
       },
       business: {
-        title: "إدارة الأعمال",
+        name: "إدارة الأعمال",
         questions: [
           {
-            label: "تحدي 1 • رحلة المستثمر",
-            question: "مستثمر جديد يرغب في إقامة مشروع بمدينة عبري الصناعية؛ كيف تبدأ معه رحلة خدمة المستثمرين؟",
+            q: "عندما يتقدم مستثمر بطلب استفسار حول الفرص المتاحة في مدينة عبري الصناعية، ما المعيار الأهم في خدمته؟",
             options: [
-              { text: "فهم نشاطه، عرض الأراضي والحوافز المتاحة، وتسهيل تقديم طلبه إلكترونياً", correct: true },
-              { text: "الطلب منه بناء المصنع أولاً قبل تقديم الطلب", correct: false },
-              { text: "توجيهه لمراجعة المصانع الأخرى بنفسه", correct: false }
+              "سرعة الاستجابة وتوفير بيانات دقيقة وواضحة حول الإجراءات والحوافز",
+              "تأجيل الرد لحين انتهاء السنة المالية",
+              "إحالته لجهات خارجية غير مختصة"
             ],
-            note: "إجابة دقيقة! دورنا في خدمات المستثمرين هو مرافقة المستثمر وتسهيل رحلته من الفكرة حتى التشغيل."
+            answer: 0
           },
           {
-            label: "تحدي 2 • تنسيق العمليات",
-            question: "في إدارة الأعمال التشغيلية، لماذا يُعد التنسيق بين الأقسام المختلفة أمراً حاسماً؟",
+            q: "ما الفائدة المباشرة من أتمتة الخدمات الإدارية للمستثمرين؟",
             options: [
-              { text: "لتفادي تعطل الإجراءات وضمان إنجاز معاملات المستثمرين بسلاسة", correct: true },
-              { text: "لزيادة عدد الخطوات الورقية بين المكاتب", correct: false },
-              { text: "لتأجيل القرارات دون مبرر", correct: false }
+              "تقليل الوقت المستغرق لإنجاز المعاملات ورفع رضا المستفيدين",
+              "زيادة المعاملات الورقية والانتظار",
+              "تعقيد خطوات التقديم الإلكتروني"
             ],
-            note: "رائع! التكامل بين الفرق يختصر الزمن ويرفع جودة الخدمة."
+            answer: 0
           },
           {
-            label: "تحدي 3 • جاهزية المشروع",
-            question: "عند دراسة طلب مشروع جديد، ما الذي يبحث عنه فريق إدارة الأعمال في بداية التواصل؟",
+            q: "في التخطيط التشغيلي للإدارة، ما المقصود بمؤشرات الأداء الرئيسية (KPIs)؟",
             options: [
-              { text: "وضوح فكرة المشروع والقطاع المناسب والمساحة المطلوبة", correct: true },
-              { text: "تأجيل تحديد النشاط إلى ما بعد التعاقد", correct: false },
-              { text: "إهمال الجدوى التشغيلية للمشروع", correct: false }
+              "مقاييس رقمية لمتابعة مدى تحقق الأهداف بكفاءة",
+              "قائمة بأرقام هواتف الموردين فقط",
+              "جدول الإجازات الرسمية السنوية"
             ],
-            note: "ممتاز! وضوح المعطيات منذ البداية يسرّع توجيه المستثمر للمسار الصحيح."
+            answer: 0
           }
         ]
       },
       marketing: {
-        title: "التسويق",
+        name: "التسويق",
         questions: [
           {
-            label: "تحدي 1 • الميزة التنافسية",
-            question: "تحتضن مدينة عبري الصناعية مصانع قائمة مثل القهوة والتشوكليت وتعبئة المياه؛ ما الرسالة التسويقية الأقوى لجذب المستثمرين للمدينة؟",
+            q: "ما الهدف الأساسي من مشاركة مدينة عبري الصناعية في المعارض والملتقيات؟",
             options: [
-              { text: "موقع استراتيجي يربط الأسواق الخليجية مع حوافز وبنية أساسية متكاملة", correct: true },
-              { text: "التركيز فقط على مساحة المكاتب الإدارية", correct: false },
-              { text: "الاكتفاء بنشر أرقام الهواتف دون إبراز المزايا", correct: false }
+              "تعزيز الهوية المؤسسية واستقطاب المستثمرين والكفاءات الشابة",
+              "بيع المنتجات الاستهلاكية بالتجزئة",
+              "تقليص التواصل مع المجتمع المحلي"
             ],
-            note: "أحسنت! الموقع الاستراتيجي في محافظة الظاهرة والقرب من منفذ الربع الخالي هما أقوى نقاط الجذب لدينا."
+            answer: 0
           },
           {
-            label: "تحدي 2 • إبراز قصص النجاح",
-            question: "كيف يساهم وجود مصانع قائمة فعلياً في مدينة عبري الصناعية في التسويق للمدينة؟",
+            q: "عند إعداد محتوى ترويجي لجذب مستثمرين جدد، ما العنصر الأكثر تأثيراً؟",
             options: [
-              { text: "يقدّم دليلاً واقعياً على نجاح التشغيل والاستثمار داخل المدينة", correct: true },
-              { text: "لا يؤثر على قرار المستثمر الجديد", correct: false },
-              { text: "يقلل من جاذبية القطاعات الأخرى", correct: false }
+              "إبراز الموقع الاستراتيجي والحوافز الاستثمارية والخدمات المتكاملة",
+              "استخدام نصوص طويلة بدون إبراز المزايا التنافسية",
+              "إغفال وسائل التواصل المباشر مع فريق خدمات المستثمرين"
             ],
-            note: "صحيح! قصص النجاح الواقعية دائماً أكثر إقناعاً للمستثمرين والزوار."
+            answer: 0
           },
           {
-            label: "تحدي 3 • الجمهور المستهدف",
-            question: "عند إعداد محتوى ترويجي لمدينة عبري الصناعية، ما الذي يجعل الرسالة أكثر تأثيراً؟",
+            q: "لماذا نحرص على الالتزام بالهوية البصرية المعتمدة لـ (مدائن) في جميع المطبوعات والمنصات؟",
             options: [
-              { text: "تخصيص الفوائد حسب فئة الجمهور (مستثمر، باحث عن فرصة، أو زائر)", correct: true },
-              { text: "استخدام نفس الكلام العام دون تحديد الفائدة", correct: false },
-              { text: "إخفاء المزايا والحوافز المتاحة", correct: false }
+              "لترسيخ صورة ذهنية احترافية وموحدة تعكس موثوقية المؤسسة",
+              "لتغيير ألوان الشعار في كل فعالية",
+              "لتقليل وضوح النصوص في التصميم"
             ],
-            note: "رائع! مخاطبة كل فئة بما يهمها يجعل التسويق أكثر وضوحاً وفاعلية."
+            answer: 0
           }
         ]
       },
-      arch: {
-        title: "الهندسة المعمارية",
+      architecture: {
+        name: "الهندسة المعمارية",
         questions: [
           {
-            label: "تحدي 1 • تدقيق المخططات",
-            question: "عند مراجعة المخططات الهندسية لمشروع صناعي جديد داخل المدينة، ما العنصر الأساسي الذي يجب التحقق منه قبل الاعتماد؟",
+            q: "ما أهمية مراجعة المخططات المعمارية للمباني والمنشآت قبل بدء التنفيذ في المدينة الصناعية؟",
             options: [
-              { text: "الالتزام بالارتدادات القانونية، مداخل الشاحنات، واشتراطات السلامة", correct: true },
-              { text: "لون طلاء المكاتب الداخلية فقط", correct: false },
-              { text: "نوع الأثاث المكتبي للمدير", correct: false }
+              "التأكد من مطابقتها للاشتراطات الفنية ومعايير السلامة واستخدامات الأراضي",
+              "تأخير بدء المشاريع دون مبرر فني",
+              "إلغاء المساحات المخصصة للخدمات والمواقف"
             ],
-            note: "رائع! التدقيق الهندسي يضمن انسيابية الحركة وسلامة المنشآت داخل المخطط العام للمدينة."
+            answer: 0
           },
           {
-            label: "تحدي 2 • الحركة والمناورة",
-            question: "لماذا يُعد تصميم المداخل والمخارج ومسارات المركبات داخل القطعة الصناعية مهماً جداً؟",
+            q: "في التخطيط الحضري للمدن الصناعية، ما الهدف من فصل مناطق الصناعات الخفيفة عن الخدمات الإدارية؟",
             options: [
-              { text: "لتسهيل حركة الشاحنات والتحميل والمناورة دون ازدحام أو تعارض", correct: true },
-              { text: "لأغراض جمالية فقط دون اعتبار لحجم المركبات", correct: false },
-              { text: "لتقليل مساحات التهوية والأمان", correct: false }
+              "رفع كفاءة الحركة المرورية وتحسين جودة البيئة وسلامة العاملين",
+              "زيادة الازدحام عند المداخل الرئيسية",
+              "صعوبة الوصول إلى المرافق العامة"
             ],
-            note: "دقيق جداً! التخطيط السليم للحركة الداخلية يمنع الاختناقات ويعزز السلامة."
+            answer: 0
           },
           {
-            label: "تحدي 3 • التوافق مع المخطط العام",
-            question: "ما أهمية مطابقة تصميم المشروع مع المخطط العام واشتراطات القطاع الصناعي؟",
+            q: "كيف تسهم العمارة المستدامة في تطوير مرافق المدن الصناعية الحديثة؟",
             options: [
-              { text: "الحفاظ على التجانس العمراني وتوافق الخدمات والبنية التحتية", correct: true },
-              { text: "تغيير حدود الأرض دون موافقة", correct: false },
-              { text: "إهمال اشتراطات السلامة المهنية", correct: false }
+              "ترشيد استهلاك الطاقة والمياه وتحسين العزل الحراري للمباني",
+              "زيادة تكاليف الصيانة التشغيلية بشكل مستمر",
+              "تجاهل الظروف المناخية للمنطقة"
             ],
-            note: "ممتاز! الانسجام مع المخطط العام يحافظ على جودة المدينة الصناعية واستدامتها."
+            answer: 0
           }
         ]
       },
       it: {
-        title: "تقنية المعلومات",
+        name: "تقنية المعلومات",
         questions: [
           {
-            label: "تحدي 1 • تجربة المستخدم الرقمية",
-            question: "في بوابة الخدمات الرقمية لمدينة عبري الصناعية، ما الميزة الأكثر أهمية لتسهيل تجربة المستثمر؟",
+            q: "ما الإجراء الوقائي الأهم لحماية بيانات وأنظمة العمل في بيئة المكاتب؟",
             options: [
-              { text: "واجهة سهلة مع خريطة تفاعلية توضح الأراضي المتاحة وتتيح تتبع الطلبات", correct: true },
-              { text: "كثرة النصوص الطويلة دون خدمات تفاعلية", correct: false },
-              { text: "إلزام المستثمر بالحضور الورقي لكل خطوة", correct: false }
+              "تفعيل المصادقة الثنائية وتحديث الأنظمة والنسخ الاحتياطي الدوري",
+              "استخدام كلمة مرور واحدة لجميع الحسابات",
+              "فتح الروابط المجهولة عبر البريد الإلكتروني"
             ],
-            note: "بالضبط! التحول الرقمي والخرائط التفاعلية يختصران الوقت والجهد على المستثمرين وفريق العمل."
+            answer: 0
           },
           {
-            label: "تحدي 2 • جودة البيانات والنماذج",
-            question: "ما الذي يضمن وصول بيانات المتقدمين والمستثمرين بشكل منظم وسليم عبر النماذج والأنظمة الرقمية؟",
+            q: "كيف تساعد لوحات البيانات الرقمية (Dashboards) إدارة المدينة الصناعية؟",
             options: [
-              { text: "وضوح الحقول المطلوبة واختبار النماذج وتنظيم حفظ البيانات", correct: true },
-              { text: "نشر الروابط دون اختبارها مسبقاً", correct: false },
-              { text: "تشتيت البيانات في ملفات غير مرتبطة", correct: false }
+              "عرض الإحصائيات والمؤشرات لحظياً لدعم اتخاذ القرار السريع",
+              "حذف السجلات التاريخية للمعاملات",
+              "إبطاء الوصول إلى المعلومات الأساسية"
             ],
-            note: "ممتاز! اختبار النماذج وتنظيم البيانات يمنع الأخطاء ويسهّل العمل لاحقاً."
+            answer: 0
           },
           {
-            label: "تحدي 3 • الأمان والجاهزية",
-            question: "عند تشغيل منصة أو شاشة عرض تفاعلية في فعالية أو معرض، ما أول إجراء تقني ذكي؟",
+            q: "عند مواجهة بطء أو انقطاع في الشبكة الداخلية لأحد المكاتب، ما أول خطوة تشخيصية سليمة؟",
             options: [
-              { text: "التأكد من جاهزية الرابط والملفات واستقرار العرض قبل بدء الزوار", correct: true },
-              { text: "الانتظار حتى وصول أول زائر لتجربة الصفحة", correct: false },
-              { text: "ترك الصفحة مفتوحة دون ضبط العرض", correct: false }
+              "التحقق من حالة الاتصال ونقاط الشبكة قبل تغيير إعدادات الخوادم الرئيسية",
+              "إعادة تهيئة جميع أجهزة الموظفين فوراً",
+              "فصل التيار الكهربائي عن المبنى بالكامل"
             ],
-            note: "رائع! الجاهزية والاختبار المسبق هما مفتاح تجربة رقمية سلسة."
+            answer: 0
           }
         ]
       }
     };
 
-    const lastQuestionIndex = {};
+    // تتبع الأسئلة المستخدمة لكل تخصص لمنع التكرار
+    const usedIndices = {
+      finance: [],
+      hr: [],
+      business: [],
+      marketing: [],
+      architecture: [],
+      it: []
+    };
 
-    function pickQuestionIndex(majorKey, total) {
-      if (total <= 1) return 0;
-      const prev = lastQuestionIndex[majorKey];
-      let next = Math.floor(Math.random() * total);
-      if (next === prev) {
-        next = (next + 1) % total;
-      }
-      lastQuestionIndex[majorKey] = next;
-      return next;
-    }
-
-    function startQuiz(majorKey) {
-      const major = quizData[majorKey];
-      const qIndex = pickQuestionIndex(majorKey, major.questions.length);
-      const qData = major.questions[qIndex];
-
-      document.getElementById('quiz-major-title').textContent = major.title;
-      document.getElementById('quiz-question-label').textContent = qData.label;
-      document.getElementById('quiz-question').textContent = qData.question;
-      document.getElementById('success-note').textContent = qData.note;
-
-      const optionsContainer = document.getElementById('quiz-options');
-      const feedback = document.getElementById('feedback-msg');
-      optionsContainer.innerHTML = '';
-      feedback.style.display = 'none';
-      feedback.className = 'feedback-msg';
-
-      qData.options.forEach(opt => {
-        const btn = document.createElement('button');
-        btn.className = 'option-btn';
-        btn.textContent = opt.text;
-        btn.onclick = () => checkAnswer(btn, opt.correct);
-        optionsContainer.appendChild(btn);
-      });
-
-      showScreen('quiz-screen');
-    }
-
-    function checkAnswer(button, isCorrect) {
-      const feedback = document.getElementById('feedback-msg');
-      if (isCorrect) {
-        button.classList.add('correct');
-        feedback.style.display = 'none';
-        setTimeout(() => showScreen('success-screen'), 500);
-      } else {
-        button.classList.add('wrong');
-        feedback.textContent = "محاولة قريبة! جرّب اختيار إجابة أخرى.";
-        feedback.className = 'feedback-msg error';
-      }
-    }
+    let currentMajorKey = null;
 
     function showScreen(screenId) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -859,7 +714,78 @@
     }
 
     function goHome() {
-      showScreen('home-screen');
+      showScreen('homeScreen');
+    }
+
+    function getNextQuestion(majorKey) {
+      const list = questionBank[majorKey].questions;
+      if (usedIndices[majorKey].length >= list.length) {
+        usedIndices[majorKey] = [];
+      }
+      const available = list
+        .map((_, idx) => idx)
+        .filter(idx => !usedIndices[majorKey].includes(idx));
+
+      const chosenIndex = available[Math.floor(Math.random() * available.length)];
+      usedIndices[majorKey].push(chosenIndex);
+      return list[chosenIndex];
+    }
+
+    function shuffleOptions(questionObj) {
+      const mapped = questionObj.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === questionObj.answer
+      }));
+      for (let i = mapped.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [mapped[i], mapped[j]] = [mapped[j], mapped[i]];
+      }
+      return mapped;
+    }
+
+    function startQuiz(majorKey) {
+      currentMajorKey = majorKey;
+      const majorData = questionBank[majorKey];
+      const qObj = getNextQuestion(majorKey);
+      const shuffled = shuffleOptions(qObj);
+
+      document.getElementById('quizMajorTag').textContent = `تخصص: ${majorData.name}`;
+      document.getElementById('questionText').textContent = qObj.q;
+      document.getElementById('feedbackMsg').textContent = '';
+
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+
+      shuffled.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt.text;
+        btn.onclick = () => handleAnswer(btn, opt.isCorrect, majorData.name);
+        container.appendChild(btn);
+      });
+
+      showScreen('quizScreen');
+    }
+
+    function handleAnswer(selectedBtn, isCorrect, majorName) {
+      const allBtns = document.querySelectorAll('.option-btn');
+      allBtns.forEach(b => b.disabled = true);
+
+      const feedback = document.getElementById('feedbackMsg');
+
+      if (isCorrect) {
+        selectedBtn.classList.add('correct');
+        feedback.textContent = 'إجابة موفقة! جاري نقلك لصفحة التقديم...';
+        document.getElementById('resultHeadline').textContent = `ممتاز! تخصص ${majorName} بانتظارك`;
+      } else {
+        selectedBtn.classList.add('wrong');
+        feedback.textContent = 'محاولة جميلة! التدريب العملي سيكسبك هذه المهارة — تفضل بالتقديم الآن...';
+        document.getElementById('resultHeadline').textContent = `أهلاً بك في مسار ${majorName}`;
+      }
+
+      setTimeout(() => {
+        showScreen('resultScreen');
+      }, 1100);
     }
   </script>
 </body>
